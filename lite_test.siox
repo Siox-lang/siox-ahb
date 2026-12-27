@@ -1,13 +1,13 @@
 module lite_test;
 
 use std::bits::unsigned;
-use ahb::lite::{AhbLite, Subordinate, NONSEQ, IDLE, OKAY, ERROR};
+use ahb::lite::{AhbLite, Subordinate, NONSEQ, IDLE, OKAY};
 
 // A one-register Subordinate with no wait states: the address phase records
 // a write, the following data phase stores `hwdata`.
 entity Register { clk: Bit in, bus: AhbLite<32, 32> Subordinate }
 impl Register {
-    let value: unsigned[32] = 0;
+    let value: unsigned<32> = 0;
     let write_pending: Bit = '0';
     step: process {
         if clk.rising() {
