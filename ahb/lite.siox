@@ -13,15 +13,15 @@ module ahb::lite;
 use std::bits::unsigned;
 
 pub struct AhbLite<A: integer, D: integer> {
-    pub haddr: unsigned[A],
-    pub hburst: unsigned[3],
+    pub haddr: unsigned<A>,
+    pub hburst: unsigned<3>,
     pub hmastlock: Bit,
-    pub hprot: unsigned[4],
-    pub hsize: unsigned[3],
-    pub htrans: unsigned[2],
+    pub hprot: unsigned<4>,
+    pub hsize: unsigned<3>,
+    pub htrans: unsigned<2>,
     pub hwrite: Bit,
-    pub hwdata: unsigned[D],
-    pub hrdata: unsigned[D],
+    pub hwdata: unsigned<D>,
+    pub hrdata: unsigned<D>,
     pub hready: Bit,
     pub hresp: Bit
 }
@@ -60,15 +60,15 @@ pub const ERROR: Bit = '1';
 pub entity Interconnect<A: integer, D: integer, N: integer, REGION: integer> {
     clk: Bit in,
     up: AhbLite<A, D> Subordinate,
-    down: AhbLite<A, D>[N] Manager
+    down: [AhbLite<A, D>; N] Manager
 }
 
 impl<A: integer, D: integer, N: integer, REGION: integer> Interconnect<A, D, N, REGION> {
-    let index: unsigned[A];
+    let index: unsigned<A>;
     // The Subordinate whose data phase is running, and the error response's
     // cycle (0 none, 1 first with `hready` low, 2 second).
-    let owner: unsigned[A] = 0;
-    let error: unsigned[2] = 0;
+    let owner: unsigned<A> = 0;
+    let error: unsigned<2> = 0;
     index = up.haddr >> REGION;
 
     track: process {

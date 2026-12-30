@@ -7,7 +7,7 @@ use ahb::lite::{AhbLite, Subordinate, Interconnect, NONSEQ, IDLE, OKAY, ERROR};
 // a write, the following data phase stores `hwdata`.
 entity Register { clk: Bit in, bus: AhbLite<32, 32> Subordinate }
 impl Register {
-    let value: unsigned[32] = 0;
+    let value: unsigned<32> = 0;
     let write_pending: Bit = '0';
     step: process {
         if clk.rising() {
@@ -25,7 +25,7 @@ impl Register {
 // Two registers behind the interconnect, 1 KiB apart.
 entity System { clk: Bit in, up: AhbLite<32, 32> Subordinate }
 impl System {
-    let down: AhbLite<32, 32>[2];
+    let down: [AhbLite<32, 32>; 2];
     let bus: Interconnect<32, 32, 2, 10> = { .clk = clk, .up = up, .down = down };
     let r0: Register = { .clk = clk, .bus = down[0] };
     let r1: Register = { .clk = clk, .bus = down[1] };
